@@ -9,6 +9,7 @@ import com.tac5studios.codexcartography.client.DimensionStore;
 import com.tac5studios.codexcartography.client.MapRegion;
 import com.tac5studios.codexcartography.client.MapSession;
 import com.tac5studios.codexcartography.client.ServerMarkers;
+import com.tac5studios.codexcartography.client.Teammates;
 import com.tac5studios.codexcartography.client.SlimeChunks;
 import com.tac5studios.codexcartography.client.WorldBorders;
 import com.tac5studios.codexcartography.config.ClientConfig;
@@ -158,6 +159,7 @@ public final class WorldMapScreen extends CodexScreen {
         if (selecting) drawSelection(g);
         if (ClientConfig.LAYER_MARKS.get() && Features.MARKS.get()) drawMarks(g, mouseX, mouseY);
         drawServerMarkers(g, mouseX, mouseY);
+        if (ClientConfig.LAYER_TEAMMATES.get()) drawTeammates(g, partial);
         if (ClientConfig.LAYER_PLAYERS.get()) drawPlayers(g, mouseX, mouseY, partial);
         g.disableScissor();
 
@@ -419,7 +421,7 @@ public final class WorldMapScreen extends CodexScreen {
         if (mc.level == null || mc.player == null || !here()) return;
         if (Sweep.players()) {
             for (Player p : mc.level.players()) {
-                if (p == mc.player || p.isSpectator()) continue;
+                if (p == mc.player || p.isSpectator() || Teammates.drawnByTeam(p.getUUID(), false)) continue;
                 float sx = (float) toScreenX(Mth.lerp(partial, p.xo, p.getX()));
                 float sy = (float) toScreenY(Mth.lerp(partial, p.zo, p.getZ()));
                 Codex.texAt(g, Tex.OTHER, sx, sy, 10, p.getViewYRot(partial) + 180, 32, 0xFFFFFFFF);
@@ -431,6 +433,24 @@ public final class WorldMapScreen extends CodexScreen {
         float sy = (float) toScreenY(Mth.lerp(partial, me.zo, me.getZ()));
         Codex.texAt(g, Tex.PLAYER, sx, sy, 13, me.getViewYRot(partial) + 180, 32, 0xFFFFFFFF);
         hover((int) sx - 6, (int) sy - 6, (int) sx + 6, (int) sy + 6, me.getName(), Component.translatable("codex_cartography.map.you"));
+    }
+
+    private void drawTeammates(GuiGraphics g, float partial) {
+        Minecraft mc = Minecraft.getInstance();
+        for (Teammates.Spot s : Teammates.in(dim, partial)) {
+            Teammates.Mate m = s.mate();
+            int argb = 0xFF000000 | m.color();
+            float sx = (float) toScreenX(s.x());
+            float sy = (float) toScreenY(s.z());
+            Codex.texAt(g, Tex.GLOW, sx, sy, 18, 0, 64, (argb & 0x00FFFFFF) | 0x90000000);
+            Codex.texAt(g, Tex.OTHER, sx, sy, 11, s.yaw() + 180, 32, argb);
+            Codex.label(g, Component.literal(m.name()), (int) sx, (int) sy - 14, argb);
+            List<Component> lines = new ArrayList<>();
+            lines.add(Component.literal(m.name()));
+            lines.add(m.ally() ? Component.translatable("codex_cartography.mate.ally", m.team()) : Component.translatable("codex_cartography.mate.teammate", m.team()));
+            if (mc.player != null && here()) lines.add(Component.translatable("codex_cartography.distance", distance(mc.player, s.x(), s.z())));
+            hover((int) sx - 6, (int) sy - 6, (int) sx + 6, (int) sy + 6, argb, lines);
+        }
     }
 
     private void drawNorth(GuiGraphics g) {
@@ -503,6 +523,7 @@ public final class WorldMapScreen extends CodexScreen {
         out.add(new Layer("border", "border", ClientConfig.LAYER_BORDER, ClientRules.worldBorder));
         out.add(new Layer("waystones", "waystones", ClientConfig.LAYER_WAYSTONES, Features.WAYSTONES_MARKERS.get() && ClientRules.waystones));
         out.add(new Layer("homes", "homes", ClientConfig.LAYER_HOMES, Features.NEXUS_MARKERS.get() && ClientRules.nexusMarkers));
+        if (Teammates.allowed()) out.add(new Layer("teammates", "teammates", ClientConfig.LAYER_TEAMMATES, true));
         return out;
     }
 
@@ -598,7 +619,7 @@ public final class WorldMapScreen extends CodexScreen {
             if (r != null) {
                 ResourceLocation b = ResourceLocation.tryParse(r.biomeId(col.biome()[i]));
                 if (b != null) {
-                    Component bn = Component.translatable("biome." + b.getNamespace() + "." + b.getPath());
+                    Component bn = Dims.biome(b, dim);
                     g.drawString(font, bn, x, ty, Codex.TEXT, false);
                     x += font.width(bn) + 10;
                 }

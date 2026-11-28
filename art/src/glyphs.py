@@ -47,10 +47,18 @@ def homes(d,c,u,f):
     d.rectangle([c-2.0*u,c+2.0*u,c,c+5.2*u],fill=DARK)
     d.line([(c+4.2*u,c+5.2*u),(c+4.2*u,c-5.4*u)],fill=f,width=int(0.8*u))
     d.polygon([(c+4.2*u,c-5.4*u),(c+6.4*u,c-4.4*u),(c+4.2*u,c-3.4*u)],fill=f)
-SET=[("claims",claims),("marks",marks),("players",players),("grid",grid),("slime",slime),("waystones",waystones),("homes",homes)]
+def teammates(d,c,u,f):
+    # two figures side by side, the front one larger
+    d.ellipse([c+0.6*u,c-5.0*u,c+4.0*u,c-1.6*u],fill=f)
+    d.pieslice([c-0.6*u,c-0.8*u,c+5.4*u,c+6.4*u],start=180,end=360,fill=f)
+    d.ellipse([c-5.0*u,c-4.2*u,c-0.8*u,c+0.0*u],fill=DARK)
+    d.ellipse([c-4.4*u,c-3.6*u,c-1.4*u,c-0.6*u],fill=f)
+    d.pieslice([c-6.4*u,c+0.4*u,c+0.2*u,c+8.8*u],start=180,end=360,fill=DARK)
+    d.pieslice([c-5.8*u,c+1.0*u,c-0.4*u,c+8.2*u],start=180,end=360,fill=f)
+SET=[("claims",claims),("marks",marks),("players",players),("grid",grid),("slime",slime),("waystones",waystones),("homes",homes),("teammates",teammates)]
 for n,f in SET:
     chip(24,f,True).save(f"layer_{n}_on_24.png"); chip(24,f,False).save(f"layer_{n}_off_24.png")
-sheet=Image.new("RGBA",(7*120+20,240),(8,10,12,255)); d=ImageDraw.Draw(sheet)
+sheet=Image.new("RGBA",(8*120+20,240),(8,10,12,255)); d=ImageDraw.Draw(sheet)
 F=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",12)
 labels={"homes":"homes & warps","grid":"chunk grid","slime":"slime chunks"}
 for i,(n,f) in enumerate(SET):

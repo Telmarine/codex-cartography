@@ -70,6 +70,8 @@ public final class ServerRules {
         t.putBoolean("claim_marks", Features.CLAIM_MARKS.get() && on("claims.claim_marks"));
         t.putBoolean("waystones", Features.WAYSTONES_MARKERS.get() && on("markers.waystones"));
         t.putBoolean("nexus_markers", Features.NEXUS_MARKERS.get() && on("markers.nexus_markers"));
+        t.putBoolean("teammates", TeamMates.enabled());
+        t.putBoolean("allies", TeamMates.enabled() && on("teams.allies"));
         ListTag noSweep = new ListTag();
         if (!bypass) for (String d : RULES.strings("dimensions.no_sweep")) noSweep.add(StringTag.valueOf(d.trim()));
         t.put("no_sweep", noSweep);

@@ -26,6 +26,7 @@ public final class Features {
     public static final ModConfigSpec.BooleanValue CLAIM_MARKS;
     public static final ModConfigSpec.BooleanValue WAYSTONES_MARKERS;
     public static final ModConfigSpec.BooleanValue NEXUS_MARKERS;
+    public static final ModConfigSpec.BooleanValue TEAMMATES;
     public static final ModConfigSpec.BooleanValue WAYPOINT_IMPORT;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> FORCE_ON;
 
@@ -50,6 +51,7 @@ public final class Features {
         CLAIM_MARKS = b.comment("Claim marks shared with a claim's trusted players.").define("claim_marks", true);
         WAYSTONES_MARKERS = b.comment("Waystones shown as map markers.").define("waystones_markers", true);
         NEXUS_MARKERS = b.comment("Elements: Nexus homes and warps shown as map markers.").define("nexus_markers", true);
+        TEAMMATES = b.comment("Teammates (and allies) from Elements: Teams shown on the map.").define("teammates", true);
         WAYPOINT_IMPORT = b.comment("One-time import of waypoints from other map mods.").define("waypoint_import", true);
         b.pop();
 

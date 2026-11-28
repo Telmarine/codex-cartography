@@ -5,6 +5,7 @@ import com.tac5studios.codexcartography.client.ClientRules;
 import com.tac5studios.codexcartography.client.MapSession;
 import com.tac5studios.codexcartography.client.ServerMarkers;
 import com.tac5studios.codexcartography.client.SlimeChunks;
+import com.tac5studios.codexcartography.client.Teammates;
 import com.tac5studios.codexcartography.client.WorldBorders;
 import it.unimi.dsi.fastutil.longs.LongList;
 import net.minecraft.client.Minecraft;
@@ -87,6 +88,17 @@ public final class ClientNet {
                 ServerMarkers.set(list);
             }
             case "slime" -> SlimeChunks.set(t.getLongArray("chunks"));
+            case "mates" -> {
+                List<Teammates.Mate> list = new ArrayList<>();
+                for (Tag e : t.getList("mates", Tag.TAG_COMPOUND)) {
+                    CompoundTag m = (CompoundTag) e;
+                    ResourceLocation dim = ResourceLocation.tryParse(m.getString("dim"));
+                    if (dim == null || !m.hasUUID("id")) continue;
+                    list.add(new Teammates.Mate(m.getUUID("id"), m.getString("name"), m.getString("team"), m.getBoolean("ally"),
+                            m.contains("color") ? m.getInt("color") : -1, dim, m.getDouble("x"), m.getInt("y"), m.getDouble("z"), m.getFloat("yaw")));
+                }
+                Teammates.set(list);
+            }
             case "discovered" -> {
                 MapSession s = MapSession.get();
                 ResourceLocation dim = ResourceLocation.tryParse(t.getString("dim"));
@@ -117,6 +129,9 @@ public final class ClientNet {
         ClientRules.waystones = t.getBoolean("waystones");
         ClientRules.nexusMarkers = t.getBoolean("nexus_markers");
         ClientRules.worldBorder = t.getBoolean("world_border");
+        ClientRules.teammates = t.getBoolean("teammates");
+        ClientRules.allies = t.getBoolean("allies");
+        if (!ClientRules.teammates) Teammates.clear();
         ClientRules.noSweep.clear();
         ClientRules.noDepth.clear();
         ClientRules.dimensionNames.clear();

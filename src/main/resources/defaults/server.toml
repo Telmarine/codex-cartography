@@ -41,6 +41,14 @@ waystones = true
 # Elements: Nexus homes and warps, as map markers (when Elements: Nexus is installed).
 nexus_markers = true
 
+[teams]
+# Teammates on the map (when Elements: Teams is installed). Players only ever get their own team's positions.
+teammates = true
+# Members of allied teams too.
+allies = true
+# How often positions are sent, in ticks (20 = once a second).
+refresh_ticks = 20
+
 [dimensions]
 # Readable names for dimensions on the map: "namespace:path=Name".
 names = []

@@ -50,7 +50,7 @@ Each quick-menu action can also get its own key in Controls (unbound by default)
 
 Install the same jar on the server to control what players can use and to send them more:
 
-- Server rules: Sweep groups, Depth View, slime chunks, travel, Death points, discovered structures, mark sharing, world border, claims, markers. A player's own settings can only turn things off.
+- Server rules: Sweep groups, Depth View, slime chunks, travel, Death points, discovered structures, mark sharing, world border, claims, markers, teammates. A player's own settings can only turn things off.
 - Readable dimension names, and per-dimension overrides (for example no Sweep in an arena world).
 - World borders of every dimension, Waystones the player has activated, and Elements: Nexus homes and warps (also listed in the Ledger).
 - Discovered Ancient Cities and Ocean Monuments are confirmed by the server.
@@ -60,6 +60,10 @@ Install the same jar on the server to control what players can use and to send t
 With Elements: Claims on the server, claims show on the map as outlines in your colors (yours, trusted, others, server), with the name, owner and your rank on hover. Click a claim for its panel: your chunks and properties against your rank's limits, sub-areas, claim marks, Land Config.
 
 Claiming from the map goes through Claims' own checks, so the chunk limits per rank always apply. Claim marks are shared marks for a claim's trusted players.
+
+## Elements: Teams
+
+With Elements: Teams on the server, your teammates show on the minimap and the world map in your team's color, with allied teams' members too if the server allows it. Teammates out of the minimap's range are pinned to its edge. The server only ever sends you your own team's and allies' positions.
 
 ## Install
 

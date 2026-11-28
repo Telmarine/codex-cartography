@@ -30,6 +30,9 @@ public final class ClientRules {
     public static boolean waystones = true;
     public static boolean nexusMarkers = true;
     public static boolean worldBorder = true;
+    /** Teammates from Elements: Teams: only when the server has the mod and the hook is on. */
+    public static boolean teammates;
+    public static boolean allies;
     public static boolean canTravel;
     /** Dimensions where the Sweep and Depth View are off (per-dimension overrides). */
     public static final Set<ResourceLocation> noSweep = new HashSet<>();
@@ -47,6 +50,7 @@ public final class ClientRules {
         depthView = deathPoints = discoveredStructures = markSharing = claims = claimMarks = true;
         waystones = nexusMarkers = worldBorder = true;
         slimeChunks = travel = canTravel = false;
+        teammates = allies = false;
         noSweep.clear();
         noDepth.clear();
         dimensionNames.clear();

@@ -18,6 +18,7 @@ public final class Tex {
     public static final ResourceLocation SERVER_BADGE = gui("server/badge");
     public static final ResourceLocation PLAYER = gui("player/player_32");
     public static final ResourceLocation OTHER = gui("player/other_32");
+    public static final ResourceLocation MATE_PIN = gui("player/mate_pin_16");
     public static final ResourceLocation FOG = gui("fx_fog");
     public static final ResourceLocation GLOW = gui("fx_glow");
     public static final ResourceLocation DRIP = gui("fx_drip");

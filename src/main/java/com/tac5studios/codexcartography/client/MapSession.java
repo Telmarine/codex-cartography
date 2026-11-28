@@ -117,6 +117,7 @@ public final class MapSession {
         s.touchWorldFile(true);
         ClientRules.reset();
         ServerMarkers.clear();
+        Teammates.clear();
         SlimeChunks.clear();
         WorldBorders.clear();
         com.tac5studios.codexcartography.claims.ClaimsData.clear();

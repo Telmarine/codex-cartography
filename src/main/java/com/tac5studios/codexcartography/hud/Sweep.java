@@ -84,6 +84,7 @@ public final class Sweep {
             float sx = proj.cx + o[0];
             float sy = proj.cy + o[1];
             if (kind.equals("player")) {
+                if (com.tac5studios.codexcartography.client.Teammates.drawnByTeam(e.getUUID(), true)) continue;
                 float yaw = e.getViewYRot(partial);
                 float angle = rotate ? yaw - myYaw : yaw + 180f;
                 Codex.texAt(g, Tex.OTHER, sx, sy, size * 1.4f, angle, 32, 0xFFFFFFFF);

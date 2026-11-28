@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.NativeImage;
 import com.tac5studios.codexcartography.CodexCartography;
 import com.tac5studios.codexcartography.claims.ClaimsData;
 import com.tac5studios.codexcartography.client.ClientRules;
+import com.tac5studios.codexcartography.client.Dims;
 import com.tac5studios.codexcartography.client.DimensionStore;
 import com.tac5studios.codexcartography.client.MapRegion;
 import com.tac5studios.codexcartography.client.MapSession;
@@ -223,6 +224,7 @@ public final class Minimap {
         }
         ServerMarkersOverlay.drawOnMinimap(g, proj, dim, iconSize);
         Sweep.draw(g, level, player, proj, partial);
+        TeammatesOverlay.drawOnMinimap(g, proj, dim, player.getViewYRot(partial), partial);
         if (ClientConfig.SWEEP_PULSE.get() && ClientConfig.ANIMATIONS.get() && Sweep.anyOn()) {
             float t = (level.getGameTime() % 80 + partial) / 80f;
             if (t < 0.5f) {
@@ -264,7 +266,7 @@ public final class Minimap {
         BlockPos pos = player.blockPosition();
         if (ClientConfig.INFO_COORDS.get()) lines.add(Component.literal(pos.getX() + ", " + pos.getY() + ", " + pos.getZ()));
         if (ClientConfig.INFO_BIOME.get()) {
-            level.getBiome(pos).unwrapKey().ifPresent(k -> lines.add(Component.translatable("biome." + k.location().getNamespace() + "." + k.location().getPath())));
+            level.getBiome(pos).unwrapKey().ifPresent(k -> lines.add(Dims.biome(k.location(), level.dimension().location())));
         }
         if (ClientConfig.INFO_TIME.get()) {
             long t = (level.getDayTime() + 6000) % 24000;

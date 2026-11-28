@@ -125,6 +125,9 @@ public final class SettingsScreen extends CodexScreen {
         toggle("sweep", "sweep.pets", ClientConfig.SWEEP_PETS);
         toggle("sweep", "sweep.vehicles", ClientConfig.SWEEP_VEHICLES);
         toggle("sweep", "sweep.items", ClientConfig.SWEEP_ITEMS);
+        toggle("sweep", "sweep.teammates", ClientConfig.TEAMMATES_MINIMAP);
+        toggle("sweep", "sweep.teammates_edge", ClientConfig.TEAMMATES_EDGE);
+        toggle("sweep", "sweep.teammates_allies", ClientConfig.TEAMMATES_ALLIES);
         toggle("sweep", "sweep.near_height", ClientConfig.SWEEP_NEAR_HEIGHT);
         islider("sweep", "sweep.height_range", ClientConfig.SWEEP_HEIGHT_RANGE, 1, 64,
                 () -> Component.translatable("codex_cartography.settings.sweep.height_value", ClientConfig.SWEEP_HEIGHT_RANGE.get()));
@@ -149,6 +152,8 @@ public final class SettingsScreen extends CodexScreen {
         color("colors", "colors.waystone", ClientConfig.WAYSTONE_COLOR);
         color("colors", "colors.home", ClientConfig.HOME_COLOR);
         color("colors", "colors.warp", ClientConfig.WARP_COLOR);
+        color("colors", "colors.teammate", ClientConfig.TEAMMATE_COLOR);
+        color("colors", "colors.ally", ClientConfig.ALLY_COLOR);
 
         toggle("motion", "motion.animations", ClientConfig.ANIMATIONS);
         toggle("motion", "motion.scan_line", ClientConfig.SCAN_LINE);

@@ -23,7 +23,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-/** The server side: loads the rules and sends rules, world borders, markers and slime chunks to players with the map. */
+/** The server side: loads the rules and sends rules, world borders, markers, teammates and slime chunks to players with the map. */
 @EventBusSubscriber(modid = CodexCartography.MOD_ID)
 @SuppressWarnings("unused") // handlers are called by the event bus
 public final class ServerSync {
@@ -57,6 +57,7 @@ public final class ServerSync {
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         SLIME_CENTER.remove(event.getEntity().getUUID());
         Discovery.forget(event.getEntity().getUUID());
+        TeamMates.forget(event.getEntity().getUUID());
     }
 
     @SubscribeEvent
@@ -81,6 +82,7 @@ public final class ServerSync {
             }
         }
         if (t % 600 == 0) for (ServerPlayer p : server.getPlayerList().getPlayers()) Net.send(p, Markers.tag(p));
+        if (t % TeamMates.refreshTicks() == 0) TeamMates.sendAll(server);
     }
 
     public static void sendAll(ServerPlayer p) {
@@ -88,6 +90,7 @@ public final class ServerSync {
         Net.send(p, ServerRules.tag(p));
         Net.send(p, borders(p.server));
         Net.send(p, Markers.tag(p));
+        TeamMates.forget(p.getUUID());
         SLIME_CENTER.remove(p.getUUID());
         slime(p);
     }

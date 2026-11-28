@@ -41,6 +41,10 @@ public final class ClientConfig {
     public static final ModConfigSpec.BooleanValue LAYER_BORDER;
     public static final ModConfigSpec.BooleanValue LAYER_WAYSTONES;
     public static final ModConfigSpec.BooleanValue LAYER_HOMES;
+    public static final ModConfigSpec.BooleanValue LAYER_TEAMMATES;
+    public static final ModConfigSpec.BooleanValue TEAMMATES_MINIMAP;
+    public static final ModConfigSpec.BooleanValue TEAMMATES_EDGE;
+    public static final ModConfigSpec.BooleanValue TEAMMATES_ALLIES;
     // marks
     public static final ModConfigSpec.BooleanValue MARKS_IN_WORLD;
     public static final ModConfigSpec.IntValue MARK_MAX_DISTANCE;
@@ -80,6 +84,8 @@ public final class ClientConfig {
     public static final ModConfigSpec.IntValue WAYSTONE_COLOR;
     public static final ModConfigSpec.IntValue HOME_COLOR;
     public static final ModConfigSpec.IntValue WARP_COLOR;
+    public static final ModConfigSpec.IntValue TEAMMATE_COLOR;
+    public static final ModConfigSpec.IntValue ALLY_COLOR;
     // motion
     public static final ModConfigSpec.BooleanValue ANIMATIONS;
     public static final ModConfigSpec.BooleanValue SCAN_LINE;
@@ -127,6 +133,13 @@ public final class ClientConfig {
         LAYER_BORDER = b.define("layer_world_border", true);
         LAYER_WAYSTONES = b.define("layer_waystones", true);
         LAYER_HOMES = b.define("layer_homes_and_warps", true);
+        LAYER_TEAMMATES = b.define("layer_teammates", true);
+        b.pop();
+
+        b.push("teammates");
+        TEAMMATES_MINIMAP = b.comment("Teammates on the minimap (servers with Elements: Teams).").define("on_minimap", true);
+        TEAMMATES_EDGE = b.comment("Teammates out of the minimap's range are pinned to its edge.").define("pin_to_edge", true);
+        TEAMMATES_ALLIES = b.comment("Members of allied teams too.").define("allies", true);
         b.pop();
 
         b.push("marks");
@@ -180,6 +193,8 @@ public final class ClientConfig {
         WAYSTONE_COLOR = b.defineInRange("waystone_color", 0x78AAFF, 0, 0xFFFFFF);
         HOME_COLOR = b.defineInRange("home_color", 0xFFBE50, 0, 0xFFFFFF);
         WARP_COLOR = b.defineInRange("warp_color", 0xC878FF, 0, 0xFFFFFF);
+        TEAMMATE_COLOR = b.comment("Used when a team has no color of its own.").defineInRange("teammate_color", 0x39FF8C, 0, 0xFFFFFF);
+        ALLY_COLOR = b.comment("Used when an allied team has no color of its own.").defineInRange("ally_color", 0xFF78DC, 0, 0xFFFFFF);
         b.pop();
 
         b.push("motion");
