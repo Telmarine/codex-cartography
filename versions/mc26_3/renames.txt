@@ -1,0 +1,11 @@
+# 26.3 renamed or moved these. Applied after the 26.2 renames, then compiled against 26.3.
+\bModConfig\.Type\.COMMON\b => ModConfig.Type.LOCAL
+\bcom\.mojang\.blaze3d\.pipeline\.RenderPipeline\b => com.mojang.renderpearl.api.pipeline.RenderPipeline
+getStructureWithPieceAt\(pos, structure\) => getStructureWithPieceAt(pos.getX(), pos.getY(), pos.getZ(), structure)
+# input comes through SDL: key values are SDL scancodes and mouse buttons count from 1
+\be\.scancode\(\) => e.keycode()
+InputConstants\.isKeyDown\(Minecraft\.getInstance\(\)\.getWindow\(\), key\) => InputConstants.isKeyDown(key)
+^import org\.lwjgl\.glfw\.GLFW;$ => import org.lwjgl.sdl.SDLMouse;
+GLFW\.glfwGetMouseButton\(Minecraft\.getInstance\(\)\.getWindow\(\)\.handle\(\), button\) == GLFW\.GLFW_PRESS => (SDLMouse.SDL_GetMouseState((java.nio.FloatBuffer) null, (java.nio.FloatBuffer) null) & (1 << (button - 1))) != 0
+\bInputConstants\.Type\.KEYSYM\b => InputConstants.Type.KEYBOARD
+\bTags\.Blocks\.(GLASS_BLOCKS|GLASS_PANES)\b => Tags.BlockItems.$1.block()

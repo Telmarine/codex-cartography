@@ -1,0 +1,25 @@
+# 26.1 renamed or moved these. Applied after the 1.21.6, 1.21.9 and 1.21.11 renames, with the files in
+# versions/e26 in place of their common copies, then compiled against 26.1.
+\bnet\.minecraft\.client\.gui\.GuiGraphics\b => net.minecraft.client.gui.GuiGraphicsExtractor
+\bGuiGraphics\b => GuiGraphicsExtractor
+\.drawString\( => .text(
+public void render\(@NotNull GuiGraphicsExtractor => public void extractRenderState(@NotNull GuiGraphicsExtractor
+public void renderBackground\(@NotNull GuiGraphicsExtractor => public void extractBackground(@NotNull GuiGraphicsExtractor
+super\.render\(g, => super.extractRenderState(g,
+super\.renderBackground\(g, => super.extractBackground(g,
+\bChunkPos\.asLong\( => ChunkPos.pack(
+\bcenter\.(x|z)\b => center.$1()
+^import net\.minecraft\.client\.renderer\.LightTexture;$ => import net.minecraft.util.LightCoordsUtil;
+\bLightTexture\.FULL_BRIGHT\b => LightCoordsUtil.FULL_BRIGHT
+new CharacterEvent\(c, mods\) => new CharacterEvent(c)
+onChar\(\(char\) e\.codepoint\(\), e\.modifiers\(\)\) => onChar((char) e.codepoint(), 0)
+\bnet\.minecraft\.client\.gui\.render\.state\.GuiElementRenderState\b => net.minecraft.client.renderer.state.gui.GuiElementRenderState
+\bnet\.minecraft\.client\.gui\.render\.state\.pip\.PictureInPictureRenderState\b => net.minecraft.client.renderer.state.gui.pip.PictureInPictureRenderState
+\.displayClientMessage\((.*), true\); => .sendOverlayMessage($1);
+\.displayClientMessage\((.*), false\); => .sendSystemMessage($1);
+\blevel\.getDayTime\(\) => level.getOverworldClockTime()
+\bRenderTypes\.entityCutoutNoCull\( => RenderTypes.entityCutout(
+\b(c|getPos\(\))\.toLong\(\) => $1.pack()
+\bc\.(x|z) \+ d => c.$1() + d
+- p\.(x|z)\) => - p.$1())
+\b(hex|name)\.render\(g, => $1.extractRenderState(g,

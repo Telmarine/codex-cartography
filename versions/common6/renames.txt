@@ -1,0 +1,5 @@
+# 1.21.6 renamed or moved these. The shared code in versions/common (with the files in versions/e6 in place of
+# their common copies) is copied here with each line applied (regex => replacement), then compiled against 1.21.8.
+\.serverLevel\(\) => .level()
+\b(p|player)\.server\b => $1.level().getServer()
+has\("net\.minecraft\.world\.entity\.EntityReference"\) \? "v5\.Compat5" : "v3\.Compat3" => "v5.Compat5"

@@ -1,0 +1,13 @@
+# 26.2 renamed or moved these. Applied after the 26.1 renames, then compiled against 26.2.
+\bmc\.options\.hideGui\b => mc.gui.hud.isHidden()
+\bmc\.screen\b => mc.gui.screen()
+\b(mc|Minecraft\.getInstance\(\))\.setScreen\( => $1.gui.setScreen(
+\.getMainCamera\(\) => .mainCamera()
+\.getLighting\(\) => .lighting()
+if \(f != null && f\.getColor\(\) != null\) return f\.getColor\(\); => net.minecraft.world.scores.TeamColor tc = f == null ? null : net.minecraft.world.scores.TeamColor.byName(f.name().toLowerCase(java.util.Locale.ROOT));\n            if (tc != null) return tc.rgb();
+# GUI model renderers queue their parts instead of drawing them straight away
+^import net\.minecraft\.client\.renderer\.MultiBufferSource;$ => import net.minecraft.client.renderer.SubmitNodeCollector;
+PartRenderer\(MultiBufferSource\.BufferSource buffers\) \{ => PartRenderer() {
+^(\s+)super\(buffers\);$ => $1super();
+protected void renderToTexture\(PartState s, PoseStack pose\) => protected void renderToTexture(PartState s, PoseStack pose, SubmitNodeCollector nodes)
+s\.part\(\)\.render\(pose, bufferSource\.getBuffer\((.*)\), (LightCoordsUtil\.FULL_BRIGHT), OverlayTexture\.NO_OVERLAY\); => nodes.submitModelPart(s.part(), pose, $1, $2, OverlayTexture.NO_OVERLAY, null);

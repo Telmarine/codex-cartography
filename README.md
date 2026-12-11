@@ -1,8 +1,25 @@
 # Codex: Cartography
 
-A minimap and world map for NeoForge 1.21.1, in the Codex style. Claims from Elements: Claims are drawn right on the map, and you can claim land from it.
+A minimap and world map for NeoForge 1.21.1 and up, in the Codex style. Claims from Elements: Claims are drawn right on the map, and you can claim land from it.
 
 Client mod with an optional server side. It works on its own in single player and on any server, including servers that don't have it. Vanilla clients can join a server that has it.
+
+## Versions
+
+Every jar has the same features, configs and commands. Grab the one for your Minecraft version.
+
+| Minecraft | Jar |
+| --- | --- |
+| 1.21.1 | `codex_cartography-<version>.jar` |
+| 1.21.3 - 1.21.5 | `codex_cartography-<version>-1.21.3-5.jar` |
+| 1.21.6 - 1.21.8 | `codex_cartography-<version>-1.21.6-8.jar` |
+| 1.21.9 - 1.21.10 | `codex_cartography-<version>-1.21.9-10.jar` |
+| 1.21.11 | `codex_cartography-<version>-1.21.11.jar` |
+| 26.1.x | `codex_cartography-<version>-26.1.jar` |
+| 26.2.x | `codex_cartography-<version>-26.2.jar` |
+| 26.3.x | `codex_cartography-<version>-26.3.jar` |
+
+1.21.2 isn't supported (NeoForge only had beta builds for it). Hooks into other mods only work on the versions those mods are made for.
 
 ## The one key
 
@@ -91,6 +108,15 @@ All in `config/codex_cartography/`:
 Maps are saved in `codex_cartography/worlds/` in the game folder, one folder per server or world. Prints go to `codex_cartography/prints/`.
 
 When another minimap or world map mod is installed, the minimap and the Codex key start off and you get a one-time message. Add `"minimap"` and `"key"` to `force_on` in `features.toml` to keep them on. On a server with the mod, the server's `force_on` decides this for every player; your own only counts elsewhere.
+
+## Building
+
+All jars land in `build/libs/`.
+
+- 1.21.1: `gradlew build` (Java 21)
+- 1.21.3 and up: `gradlew -p versions assemble` (the 26.x jars need JDK 25; Gradle downloads it if it's missing)
+
+The 1.21.1 code is in `src/`. The newer versions share the code in `versions/common`, built as is for 1.21.3 - 1.21.5 (with the calls that differ between those in `versions/v3` and `v5`). The later builds copy it with the rename lists in `versions/common6`, `common9`, `common11` and `mc26_*` applied, and swap in the files in `versions/e6`, `e9` and `e26` where the GUI or input code changed too much for renames.
 
 ## License
 

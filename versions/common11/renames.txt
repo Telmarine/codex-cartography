@@ -1,0 +1,16 @@
+# 1.21.11 renamed or moved these. Applied after the 1.21.6 and 1.21.9 renames, then compiled against 1.21.11.
+\bnet\.minecraft\.resources\.ResourceLocation\b => net.minecraft.resources.Identifier
+\bResourceLocation\b => Identifier
+\.location\(\) => .identifier()
+\bnet\.minecraft\.Util\b => net.minecraft.util.Util
+\bnet\.minecraft\.world\.entity\.animal\.WaterAnimal\b => net.minecraft.world.entity.animal.fish.WaterAnimal
+\bnet\.minecraft\.world\.entity\.npc\.AbstractVillager\b => net.minecraft.world.entity.npc.villager.AbstractVillager
+^import net\.minecraft\.client\.renderer\.RenderType;$ => import net.minecraft.client.renderer.rendertype.RenderTypes;
+\bRenderType\.entityCutoutNoCull\( => RenderTypes.entityCutoutNoCull(
+dimensionType\(\)\.natural\(\) => dimensionType().hasSkyLight()
+\b(player|s)\.hasPermissions?\((\w+)\) => $1.permissions().hasPermission(new net.minecraft.server.permissions.Permission.HasCommandLevel(net.minecraft.server.permissions.PermissionLevel.byId($2)))
+\bcam\.getPosition\(\) => cam.position()
+# world border movement is counted in ticks: the map's border data stays in milliseconds
+putLong\("ms", w\.getLerpTime\(\)\) => putLong("ms", w.getLerpTime() * 50L)
+\blive\.getLerpTime\(\) => live.getLerpTime() * 50L
+b\.lerpSizeBetween\(size, target, millis\) => b.lerpSizeBetween(size, target, millis / 50L, 0L)

@@ -1,0 +1,7 @@
+# 1.21.9 renamed or moved these. Applied after the 1.21.6 renames, then compiled against 1.21.10.
+\.getLerpRemainingTime\(\) => .getLerpTime()
+getGameProfile\(\)\.getName\(\) => getGameProfile().name()
+\bFMLEnvironment\.dist\b => FMLEnvironment.getDist()
+public void buildVertices\(VertexConsumer vc, float z\) => public void buildVertices(VertexConsumer vc)
+addVertexWith2DPose\(pose, corners\[i\], corners\[i \+ 1\], z\) => addVertexWith2DPose(pose, corners[i], corners[i + 1])
+\.getWindow\(\)\.getWindow\(\) => .getWindow().handle()
